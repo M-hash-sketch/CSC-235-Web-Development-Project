@@ -1,0 +1,48 @@
+
+{% extends "dashboard.html" %}
+
+{% block title %}Teams - World Cup Simulator{% endblock %}
+
+{% block content %}
+
+<h1 class="text-warning text-center mb-4">World Cup Teams</h1>
+
+<p class="text-center">
+    Explore the teams participating in the tournament.
+</p>
+
+<div class="row">
+
+    {% for team in teams %}
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card bg-secondary text-white h-100">
+
+            <div class="card-body text-center">
+
+                <h3 class="card-title">{{ team["name"] }}</h3>
+
+                <p class="card-text">
+                    {{ team["country"] }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="col-12">
+        <div class="alert alert-warning text-center">
+            No teams have been added yet.
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

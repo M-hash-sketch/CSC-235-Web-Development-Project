@@ -1,0 +1,22 @@
+
+{% extends "dashboard.html" %}
+
+{% block title %}My Dashboard{% endblock %}
+
+{% block content %}
+
+<h1 class="text-warning">
+    Welcome, {{ session["username"] }}!
+</h1>
+
+<p>You are now logged in to World Cup Simulator.</p>
+
+<a href="/bracket" class="btn btn-warning">
+    View Tournament Bracket
+</a>
+
+<a href="/logout" class="btn btn-danger">
+    Log Out
+</a>
+
+{% endblock %}

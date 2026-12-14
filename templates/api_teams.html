@@ -1,0 +1,49 @@
+
+{% extends "dashboard.html" %}
+
+{% block title %}API Football Teams{% endblock %}
+
+{% block content %}
+
+<h1 class="text-warning text-center mb-4">
+    Teams from API-Football
+</h1>
+
+<div class="row">
+
+    {% for item in teams %}
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card bg-secondary text-white h-100">
+
+            <div class="card-body text-center">
+
+                <img src="{{ item.team.logo }}"
+                     alt="{{ item.team.name }} logo"
+                     width="100"
+                     class="mb-3">
+
+                <h3>{{ item.team.name }}</h3>
+
+                <p>{{ item.team.country }}</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="col-12">
+        <div class="alert alert-warning text-center">
+            No teams were returned by the API.
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
